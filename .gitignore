@@ -2,4 +2,4 @@ __pycache__
 *.pyc
 *.pdf
 data_load_test.py
-data_split_test.py afd
+data_split_test.py
