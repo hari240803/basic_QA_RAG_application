@@ -5,7 +5,7 @@ from langchain_community.document_loaders import PyPDFLoader
 data_load=PyPDFLoader('https://www.upl-ltd.com/images/people/downloads/Leave-Policy-India.pdf')
 data_test=data_load.load_and_split()
 print(len(data_test))
-print(data_test[0])
+print(data_test[3])
 
 #3. Split the Text based on Character, Tokens etc. - Recursively split by character - ["\n\n", "\n", " ", ""]
 #4. Create Embeddings -- Client connection
