@@ -3,3 +3,4 @@ __pycache__
 *.pdf
 data_load_test.py
 data_split_test.py
+ragenv
