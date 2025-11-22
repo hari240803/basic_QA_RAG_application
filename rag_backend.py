@@ -1,13 +1,12 @@
 import os
-from dotenv import load_dotenv
-load_dotenv()
+
 
 from langchain_aws.embeddings import BedrockEmbeddings
 from langchain_aws.llms import BedrockLLM
 
-from langchain_community.document_loaders import PyPDFLoader
+from langchain_community.document_loaders.pdf import PyPDFLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain_community.vectorstores import FAISS
+from langchain_community.vectorstores.faiss import FAISS
 
 
 # -------------------------------------------------------
