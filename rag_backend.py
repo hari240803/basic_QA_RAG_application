@@ -2,8 +2,7 @@ import os
 
 
 from langchain_aws.embeddings import BedrockEmbeddings
-from langchain_aws.llms import BedrockLLM
-
+from langchain_aws.chat_models import ChatBedrock
 from langchain_community.document_loaders.pdf import PyPDFLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores.faiss import FAISS
@@ -43,11 +42,11 @@ def index():
 # LLM
 # -------------------------------------------------------
 def get_llm():
-    return BedrockLLM(
-        model="anthropic.claude-v2",
+    return ChatBedrock(
+        model="amazon.nova-lite-v1:0",
         model_kwargs={
             "temperature": 0.1,
-            "max_tokens_to_sample": 3000
+            "max_tokens": 3000
         }
     )
 
@@ -75,5 +74,7 @@ def rag_response(index, question):
     ANSWER (short and clear):
     """
 
-    response = llm_instance.invoke(prompt)
-    return response
+    response = llm_instance.invoke([
+    {"role": "user", "content": prompt}
+    ])
+    return response.content
